@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer"><title>Strona prywatna</title>
+<style>:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#1f3b2d;color:#f3f6f3;font:20px/1.5 system-ui,sans-serif}form{width:100%;max-width:420px}h1{font:600 32px/1.2 Georgia,serif;margin:0 0 20px}label{display:block;margin:0 0 8px}input[type=password],input[type=text],button{width:100%;font:inherit;padding:14px;border-radius:8px;border:2px solid #b9c9be}input[type=password],input[type=text]{background:#fff;color:#1b221d}button{margin-top:18px;background:#e2b45c;border-color:#e2b45c;color:#1b221d;font-weight:700;cursor:pointer}button:disabled{opacity:.6}:focus-visible{outline:3px solid #fff;outline-offset:2px}.c{display:flex;gap:12px;align-items:center;margin:14px 0 0}.c input{width:24px;height:24px;flex:none}#m{min-height:1.5em;margin:14px 0 0}</style></head>
+<body><form id="f"><h1>Strona prywatna</h1><label for="p">Hasło</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+<label class="c"><input id="s" type="checkbox">Pokaż hasło</label><label class="c"><input id="r" type="checkbox">Zapamiętaj na tym urządzeniu</label>
+<button id="b">Otwórz</button><p id="m" role="status"></p><noscript>Ta strona wymaga włączonej obsługi JavaScript.</noscript></form>
+<script>
+{const $=i=>document.getElementById(i),C=crypto.subtle,L='rodzina-klucz',un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),SALT='DbyCMZLLHgURU2ENTDrQ9Q==';
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+if(!location.pathname.endsWith('/')&&!location.pathname.endsWith('.html'))location.replace(location.pathname+'/');
+const load=async raw=>{const r=await fetch('d/strona.bin');if(!r.ok)throw Error('siec');const b=await r.arrayBuffer();const k=await C.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const t=new TextDecoder().decode(await C.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)));return()=>{window.__k=k;document.open();document.write(t);document.close()}};
+$('s').onchange=e=>{$('p').type=e.target.checked?'text':'password'};
+$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;$('m').textContent='Otwieram…';try{
+const base=await C.importKey('raw',new TextEncoder().encode($('p').value.trim().normalize('NFC')),'PBKDF2',false,['deriveBits']);
+const raw=await C.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(SALT),iterations:600000},base,256);const go=await load(raw);
+if($('r').checked)try{localStorage.setItem(L,SALT+'|'+btoa(String.fromCharCode(...new Uint8Array(raw))))}catch{}go()}
+catch(x){$('m').textContent=x.name==='OperationError'?'To hasło nie pasuje. Spróbuj jeszcze raz.':'Nie udało się wczytać strony. Sprawdź internet i spróbuj ponownie.';$('b').disabled=false;$('p').focus()}};
+const z=get(L);if(z&&z.startsWith(SALT+'|'))load(un(z.split('|')[1])).then(g=>g()).catch(()=>{})}
+</script></body></html>
