@@ -6,7 +6,7 @@
 <label class="c"><input id="s" type="checkbox">Pokaż hasło</label><label class="c"><input id="r" type="checkbox">Zapamiętaj na tym urządzeniu</label>
 <button id="b">Otwórz</button><p id="m" role="status"></p><noscript>Ta strona wymaga włączonej obsługi JavaScript.</noscript></form>
 <script>
-{const $=i=>document.getElementById(i),C=crypto.subtle,L='rodzina-klucz',un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),SALT='Z139LJ1eYl+9rePLyAAGVw==';
+{const $=i=>document.getElementById(i),C=crypto.subtle,L='rodzina-klucz',un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),SALT='2RwLI+flrkOszeSubooZag==';
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
 if(!location.pathname.endsWith('/')&&!location.pathname.endsWith('.html'))location.replace(location.pathname+'/');
 const load=async raw=>{const r=await fetch('d/strona.bin');if(!r.ok)throw Error('siec');const b=await r.arrayBuffer();const k=await C.importKey('raw',raw,'AES-GCM',false,['decrypt']);
